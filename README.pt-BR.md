@@ -35,6 +35,36 @@ Ligações para fora vêm bloqueadas. As ligações não são gravadas nem trans
 **Versões que você confere.**<br />
 Cada versão vai sair com códigos SHA-256 assinados pela Sperry Tecnologia, para você provar que o que instala é o que publicamos.
 
+## Como uma ligação percorre a central
+
+Como uma ligação percorre o produto completo, com o estágio real de cada parte hoje.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 26, "rankSpacing": 42, "padding": 10, "curve": "basis"}}}%%
+flowchart TB
+    IN["Ligação recebida<br/>tronco SIP da operadora"] -.-> PBX["Debuga Voz<br/>baseado em Asterisk"]
+    PBX --> HR{"Expediente<br/>e feriados"}
+    HR -->|"aberto · IA ligada"| AI["Atendente por voz<br/>identifica a empresa,<br/>o escritório ou a pessoa"]
+    HR -->|"aberto · IA desligada"| EXT["Ramal ou<br/>grupo de toque"]
+    HR -->|"fechado"| OFF["Fora do expediente<br/>ramal de plantão<br/>ou mensagem"]
+    AI ==>|"direciona a ligação"| EXT
+    AI -.->|"direciona a ligação"| MOB["Celular e<br/>outros canais"]
+    classDef proven fill:#0a0d09,stroke:#c7e46f,stroke-width:2px,color:#eef0e6
+    classDef lab fill:#0a0d09,stroke:#9caf7a,stroke-width:1.5px,color:#eef0e6
+    classDef validation fill:#0a0d09,stroke:#9caf7a,stroke-width:1.5px,stroke-dasharray:6 4,color:#eef0e6
+    classDef planned fill:transparent,stroke:#7d8674,stroke-width:1.2px,stroke-dasharray:2 4,color:#a7b09d
+    class PBX,AI,EXT proven
+    class HR,OFF lab
+    class IN validation
+    class MOB planned
+    linkStyle 0 stroke:#9caf7a,stroke-width:1.5px
+    linkStyle 1,2,3,4 stroke:#9caf7a,stroke-width:1.6px
+    linkStyle 5 stroke:#c7e46f,stroke-width:3px
+    linkStyle 6 stroke:#7d8674,stroke-width:1.2px
+```
+
+Como ler: **verde-claro**, com linha e borda grossas, está comprovado no nosso piloto interno (a atendente atende, identifica quem liga e direciona para um ramal, além das chamadas entre ramais). **Verde contínuo** está em laboratório (expediente, feriados, grupos de toque, fora do expediente). **Tracejado** está em validação (ligações de uma operadora real). **Cinza pontilhado** está planejado (celular e outros canais). Ligações para fora continuam bloqueadas por padrão.
+
 ## Download
 
 <img src="assets/status/development-pt.svg" height="22" align="absmiddle" alt="Em desenvolvimento:" /> **Em breve.** A primeira versão será publicada aqui, em **Releases**, quando todos os itens de [Progresso](#progresso) estiverem prontos, inclusive ligações de uma operadora real. Nada pela metade será publicado como versão.

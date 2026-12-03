@@ -35,6 +35,36 @@ Outbound calls are blocked by default. Calls are not recorded or transcribed.
 **Releases you can verify.**<br />
 Every release will ship with SHA-256 checksums signed by Sperry Tecnologia, so you can prove that what you install is what we published.
 
+## How a call flows
+
+How a call flows in the finished product, with the real stage of each part today.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 26, "rankSpacing": 42, "padding": 10, "curve": "basis"}}}%%
+flowchart TB
+    IN["Incoming call<br/>carrier SIP trunk"] -.-> PBX["Debuga Voz<br/>based on Asterisk"]
+    PBX --> HR{"Business hours<br/>and holidays"}
+    HR -->|"open · AI on"| AI["AI voice attendant<br/>identifies the company,<br/>office or person"]
+    HR -->|"open · AI off"| EXT["Extension<br/>or ring group"]
+    HR -->|"closed"| OFF["After hours<br/>on-duty extension<br/>or message"]
+    AI ==>|"routes the call"| EXT
+    AI -.->|"routes the call"| MOB["Mobile phone<br/>and other channels"]
+    classDef proven fill:#0a0d09,stroke:#c7e46f,stroke-width:2px,color:#eef0e6
+    classDef lab fill:#0a0d09,stroke:#9caf7a,stroke-width:1.5px,color:#eef0e6
+    classDef validation fill:#0a0d09,stroke:#9caf7a,stroke-width:1.5px,stroke-dasharray:6 4,color:#eef0e6
+    classDef planned fill:transparent,stroke:#7d8674,stroke-width:1.2px,stroke-dasharray:2 4,color:#a7b09d
+    class PBX,AI,EXT proven
+    class HR,OFF lab
+    class IN validation
+    class MOB planned
+    linkStyle 0 stroke:#9caf7a,stroke-width:1.5px
+    linkStyle 1,2,3,4 stroke:#9caf7a,stroke-width:1.6px
+    linkStyle 5 stroke:#c7e46f,stroke-width:3px
+    linkStyle 6 stroke:#7d8674,stroke-width:1.2px
+```
+
+How to read it: **bright green**, thick line and outline, is proven in our internal pilot (the AI attendant answering, identifying the caller and routing to an extension, plus calls between extensions). **Solid green** is in the lab (business hours, holidays, ring groups, after hours). **Dashed** is in validation (calls from a real carrier). **Gray dotted** is planned (mobile phones and other channels). Outbound calls stay blocked by default.
+
 ## Download
 
 <img src="assets/status/development-en.svg" height="22" align="absmiddle" alt="In development:" /> **Coming soon.** The first release will be published here, under **Releases**, when every item in [Progress](#progress) is done, including calls from a real carrier. Nothing half-finished will be published as a release.
