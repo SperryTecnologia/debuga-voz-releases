@@ -1,0 +1,50 @@
+# Debuga Voz: configuration example. FICTITIOUS DATA ONLY.
+# Exemplo de configuração do Debuga Voz. SÓ DADOS FICTÍCIOS.
+#
+# Illustrative layout. The final format is defined by the installer.
+# Estrutura ilustrativa. O formato final é definido pelo instalador.
+#
+# Addresses: RFC 5737 documentation ranges. Domains: example.com (RFC 2606).
+# Endereços: faixas de documentação da RFC 5737. Domínios: example.com (RFC 2606).
+
+company:
+  name: "Example Company Ltda"
+  timezone: "America/Sao_Paulo"
+  business_hours:
+    monday_to_friday: "08:00-18:00"
+  holidays:
+    - "2027-01-01"
+
+extensions:
+  - number: "1001"
+    name: "Reception"
+    secret: "<CHANGE-ME>"       # generated on the server / gerada no servidor
+  - number: "1002"
+    name: "Administration"
+    secret: "<CHANGE-ME>"
+
+ring_groups:
+  - name: "Reception"
+    strategy: "sequence"        # sequence | all
+    members: ["1001", "1002"]
+
+fallback:
+  after_hours: "message"        # extension | message
+  on_duty_extension: "1002"
+
+ai_answering:
+  enabled: false                # applies to the whole phone system / vale para a central inteira
+
+network:
+  server_address: "192.0.2.10"
+  local_networks: ["192.0.2.0/24"]
+
+carrier:                        # only after acceptance testing / só depois da homologação
+  enabled: false
+  host: "sip.example.com"
+  username: "<CHANGE-ME>"
+  password: "<CHANGE-ME>"
+  inbound_number: "<FICTITIOUS-NUMBER>"
+
+outbound_calls:
+  enabled: false                # blocked by default / bloqueadas por padrão

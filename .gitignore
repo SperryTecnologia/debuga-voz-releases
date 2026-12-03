@@ -1,0 +1,7 @@
+# Never commit real configuration, keys or backups.
+*.env
+*.key
+*.pem
+*-secret*
+!examples/*.example.*
+backups/
