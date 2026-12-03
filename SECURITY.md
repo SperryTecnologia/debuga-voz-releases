@@ -8,9 +8,11 @@ This repository contains the installer, documentation and verification files onl
 
 ## How to report a vulnerability
 
-Write to **contato@sperrytecnologia.com.br**.
+Use GitHub private vulnerability reporting: open the **Security** tab of this repository and click **Report a vulnerability**. Only Sperry Tecnologia can see your report.
 
-Please do not describe a vulnerability in a public issue, pull request or discussion. Use the email address above.
+If you cannot use GitHub, send a message through the [contact form](https://www.sperrytecnologia.com.br/diagnostico) asking for a security contact. Do not include any detail of the vulnerability in that form.
+
+Please do not describe a vulnerability in a public issue, pull request or discussion.
 
 ## What to include
 
@@ -27,9 +29,9 @@ Do not send other people's data, real credentials or personal information. If th
 
 This policy covers the public repositories at [github.com/SperryTecnologia](https://github.com/SperryTecnologia), including this one.
 
-If you noticed something on an official site (www.sperrytecnologia.com.br, debuga.ai or voz.debuga.ai) while using it normally, report it to the same address. Other domains are not covered.
+If you noticed something on an official site (www.sperrytecnologia.com.br, debuga.ai or voz.debuga.ai) while using it normally, report it through the same channel. Other domains are not covered.
 
-This policy does not authorize testing of any system. If you are not sure whether something fits here, write to the same address and ask. Do not test.
+This policy does not authorize testing of any system. If you are not sure whether something fits here, ask through the same channel. Do not test.
 
 ## What we ask you not to do
 
@@ -56,4 +58,4 @@ If you find any of these in this repository, report it through the same channel.
 
 ## Tampered or unsigned packages
 
-If a package fails the checks in [Verifying packages](docs/en/verify.md), or if you find a Debuga Voz package signed with a key that is not published in [keys/](keys/), do not install it. Report it to the address above, with where you got the package.
+If a package fails the checks in [Verifying packages](docs/en/verify.md), or if you find a Debuga Voz package signed with a key that is not published in [keys/](keys/), do not install it. Report it through the channel above, with where you got the package.

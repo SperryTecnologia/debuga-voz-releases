@@ -8,9 +8,11 @@ Este repositório contém só o instalador, a documentação e os arquivos de co
 
 ## Como relatar uma vulnerabilidade
 
-Escreva para **contato@sperrytecnologia.com.br**.
+Use o relato privado de vulnerabilidades do GitHub: abra a aba **Security** deste repositório e clique em **Report a vulnerability**. Só a Sperry Tecnologia vê o seu relato.
 
-Por favor, não descreva uma vulnerabilidade em uma issue, um pull request ou uma discussão pública. Use o e-mail acima.
+Se você não puder usar o GitHub, mande uma mensagem pelo [formulário de contato](https://www.sperrytecnologia.com.br/diagnostico) pedindo um contato de segurança. Não coloque nenhum detalhe da vulnerabilidade nesse formulário.
+
+Não descreva uma vulnerabilidade em issue, pull request ou discussão públicos.
 
 ## O que incluir
 
@@ -27,9 +29,9 @@ Não envie dados de outras pessoas, credenciais reais nem informações pessoais
 
 Esta política cobre os repositórios públicos em [github.com/SperryTecnologia](https://github.com/SperryTecnologia), incluindo este.
 
-Se você notou algo em um site oficial (www.sperrytecnologia.com.br, debuga.ai ou voz.debuga.ai) durante o uso normal, relate pelo mesmo endereço. Outros domínios não estão cobertos.
+Se você notou algo em um site oficial (www.sperrytecnologia.com.br, debuga.ai ou voz.debuga.ai) durante o uso normal, relate pelo mesmo canal. Outros domínios não estão cobertos.
 
-Esta política não autoriza teste de nenhum sistema. Se você não tem certeza se algo cabe aqui, escreva para o mesmo endereço e pergunte. Não teste.
+Esta política não autoriza teste de nenhum sistema. Se você não tem certeza se algo cabe aqui, pergunte pelo mesmo canal. Não teste.
 
 ## O que pedimos que você não faça
 
@@ -56,4 +58,4 @@ Se você encontrar algo assim neste repositório, relate pelo mesmo canal.
 
 ## Pacotes adulterados ou sem assinatura
 
-Se um pacote falhar na conferência descrita em [Conferência dos pacotes](docs/pt-br/verify.md), ou se você encontrar um pacote do Debuga Voz assinado com uma chave que não está publicada em [keys/](keys/), não o instale. Relate para o endereço acima, dizendo onde conseguiu o pacote.
+Se um pacote falhar na conferência descrita em [Conferência dos pacotes](docs/pt-br/verify.md), ou se você encontrar um pacote do Debuga Voz assinado com uma chave que não está publicada em [keys/](keys/), não o instale. Relate pelo canal acima, dizendo onde conseguiu o pacote.
